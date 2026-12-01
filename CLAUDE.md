@@ -13,6 +13,7 @@
 ## 이 PC의 환경 주의사항
 - **학교 웹필터가 `api.github.com`을 차단**한다. 그래서 `gh` CLI는 쓸 수 없다. `git push`/`fetch`는 github.com으로 직접 가므로 정상 동작(자격 증명은 Windows 자격 증명 관리자에 저장됨). PR·이슈 등은 GitHub 웹에서 처리.
 - **컴퓨터 이름이 한글**이라 Vercel CLI가 헤더 오류를 낸다. Vercel CLI는 반드시 `scripts\vercel.cmd ...`로 실행 (호스트명을 영문으로 바꿔주는 `scripts/ascii-hostname.cjs`를 로드함).
+- **Vercel 환경변수를 PowerShell 파이프로 넣지 말 것**: 값 앞에 BOM(U+FEFF)이 붙어 런타임 오류가 남. bash에서 `printf '%s' "$val" | node --require ./scripts/ascii-hostname.cjs "C:/Users/user/AppData/Roaming/npm/node_modules/vercel/dist/vc.js" env add NAME production --force` 형태로 등록.
 - PowerShell 실행 정책 때문에 사용자 터미널에서 `npx`가 막힘 → `npx.cmd` 사용.
 - Supabase CLI는 devDependency: `npx supabase ...` (DB 변경은 `supabase/migrations/`에 마이그레이션 작성 후 `npx supabase db push`).
 
