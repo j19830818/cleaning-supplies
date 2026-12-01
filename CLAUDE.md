@@ -24,3 +24,9 @@
 ## 코드 구조
 - `src/lib/supabase/client.ts` — 클라이언트 컴포넌트용 Supabase 클라이언트
 - `src/lib/supabase/server.ts` — 서버 컴포넌트/서버 액션용 Supabase 클라이언트
+
+## 앱 구성
+- `/` 학반 목록·제출 현황, `/class/[name]` 학반별 신청 폼, `/admin` 관리자(비밀번호: `ADMIN_PASSWORD`), `/admin/export` CSV 다운로드
+- DB 접근은 전부 서버에서 `SUPABASE_SECRET_KEY`(service_role)로 함 (`src/lib/supabase/admin.ts`). 테이블은 RLS on + 공개 정책 없음.
+- 새 테이블을 만들면 `service_role`에 GRANT 필요 (이 프로젝트는 자동 권한 부여가 꺼져 있음)
+- 학반·청소도구 목록 변경은 `classes`/`items` 테이블 수정 (items.active=false로 숨김)
